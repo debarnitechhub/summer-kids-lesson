@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Digital Programmes — Debarni Tech and Design Hub</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #0A2E18;
+    --green-mid: #1A5C32;
+    --green-light: #2A8A50;
+    --orange: #E87E22;
+    --orange-light: #F5A052;
+    --yellow: #FFD700;
+    --white: #FFFFFF;
+    --cream: #FFF8F0;
+    --gray: #F5F5F5;
+    --text: #1A1A1A;
+    --text-light: #555555;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--green);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 700 !important;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 60%, #1A6B3A 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232,126,34,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(232,126,34,0.2);
+    color: var(--orange-light);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(232,126,34,0.3);
+  }
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+  }
+  .hero-badge span { color: var(--orange); margin-right: 4px; }
+  .hero-cta-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    box-shadow: 0 4px 20px rgba(232,126,34,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(232,126,34,0.5); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    font-family: 'Nunito', sans-serif;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  /* PROGRAMMES INTRO */
+  .programmes-intro {
+    background: var(--cream);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-light);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* PROGRAMME CARDS */
+  .programmes {
+    padding: 3rem 2rem 5rem;
+    background: var(--white);
+  }
+  .programmes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .prog-card {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .prog-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .prog-card-header {
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-junior .prog-card-header { background: linear-gradient(135deg, #FF8C00, #FFD700); }
+  .card-accelerator .prog-card-header { background: linear-gradient(135deg, var(--green), var(--green-light)); }
+  .prog-emoji { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+  .prog-age-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(10px);
+  }
+  .prog-card-header h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .prog-card-header p {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .prog-card-body { padding: 1.75rem 2rem; background: var(--white); }
+  .prog-meta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .prog-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    background: var(--gray);
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+  }
+  .prog-price {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--green);
+    margin-bottom: 0.25rem;
+  }
+  .prog-price-sub { font-size: 0.8rem; color: var(--text-light); margin-bottom: 1.5rem; }
+  .prog-features { list-style: none; margin-bottom: 1.75rem; }
+  .prog-features li {
+    font-size: 0.9rem;
+    color: var(--text);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #F0F0F0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .prog-features li:last-child { border-bottom: none; }
+  .prog-features li::before {
+    content: '✓';
+    color: var(--green-light);
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .card-junior .prog-card-body .btn-enrol { background: linear-gradient(135deg, #FF8C00, #FFD700); }
+  .card-accelerator .prog-card-body .btn-enrol { background: linear-gradient(135deg, var(--green), var(--green-light)); }
+  .btn-enrol {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+  .btn-enrol:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* CURRICULUM SECTION */
+  .curriculum {
+    background: var(--cream);
+    padding: 5rem 2rem;
+  }
+  .curriculum-inner { max-width: 1100px; margin: 0 auto; }
+  .curriculum-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn.active-junior {
+    background: linear-gradient(135deg, #FF8C00, #FFD700);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(255,140,0,0.3);
+  }
+  .tab-btn.active-accelerator {
+    background: var(--green);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(10,46,24,0.3);
+  }
+  .tab-btn.inactive {
+    background: var(--white);
+    color: var(--text-light);
+    border-color: #E0E0E0;
+  }
+  .tab-btn.inactive:hover { border-color: var(--orange); color: var(--orange); }
+  .curriculum-panel { display: none; }
+  .curriculum-panel.active { display: block; }
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .week-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    border-top: 4px solid transparent;
+  }
+  .week-card.junior-card { border-top-color: #FF8C00; }
+  .week-card.accelerator-card { border-top-color: var(--green-light); }
+  .week-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .junior-card .week-num { color: #FF8C00; }
+  .accelerator-card .week-num { color: var(--green-light); }
+  .week-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .week-topics { list-style: none; }
+  .week-topics li {
+    font-size: 0.825rem;
+    color: var(--text-light);
+    padding: 0.3rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+    border-bottom: 1px solid #F5F5F5;
+  }
+  .week-topics li:last-child { border-bottom: none; }
+  .week-topics li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-size: 0.75rem;
+  }
+  .curriculum-outcome {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .junior-outcome { background: linear-gradient(135deg, rgba(255,140,0,0.08), rgba(255,215,0,0.08)); border: 1px solid rgba(255,140,0,0.2); }
+  .accelerator-outcome { background: linear-gradient(135deg, rgba(10,46,24,0.05), rgba(42,138,80,0.08)); border: 1px solid rgba(42,138,80,0.2); }
+  .outcome-icon { font-size: 2rem; flex-shrink: 0; }
+  .outcome-text h4 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+  }
+  .outcome-text p { font-size: 0.875rem; color: var(--text-light); line-height: 1.6; }
+
+  /* REGISTER SECTION */
+  .register {
+    background: var(--white);
+    padding: 5rem 2rem;
+  }
+  .register-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .register-form {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    border: 1px solid #F0F0F0;
+    text-align: left;
+    margin-top: 2.5rem;
+  }
+  .form-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+  }
+  .form-sub { font-size: 0.875rem; color: var(--text-light); margin-bottom: 2rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #E5E5E5;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--green-light); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-programme-select {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+  .programme-option {
+    border: 2px solid #E5E5E5;
+    border-radius: 10px;
+    padding: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .programme-option:hover { border-color: var(--orange); }
+  .programme-option input { display: none; }
+  .programme-option .opt-emoji { font-size: 1.5rem; display: block; margin-bottom: 0.25rem; }
+  .programme-option .opt-name { font-size: 0.75rem; font-weight: 700; color: var(--green); line-height: 1.3; }
+  .programme-option .opt-age { font-size: 0.7rem; color: var(--text-light); }
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 4px 15px rgba(10,46,24,0.25);
+  }
+  .btn-submit:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .whatsapp-alt {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #F0FFF4;
+    border-radius: 12px;
+    border: 1px solid #C3E6CB;
+    text-align: center;
+  }
+  .whatsapp-alt p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.5rem; }
+  .whatsapp-alt a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #25D366;
+    color: var(--white);
+    padding: 0.6rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .whatsapp-alt a:hover { opacity: 0.9; }
+
+  /* WHY SECTION */
+  .why {
+    background: var(--green);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .why .section-title { color: var(--white); }
+  .why .section-label { color: var(--orange-light); }
+  .why .section-sub { color: rgba(255,255,255,0.75); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 1.75rem 1.25rem;
+    backdrop-filter: blur(10px);
+  }
+  .why-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .why-card h4 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+  }
+  .why-card p { font-size: 0.8rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    background: #050F08;
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+  .footer-logo span { color: var(--orange); }
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  footer a { color: var(--orange-light); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-programme-select { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 3.5rem 1.25rem 3rem; }
+    .register-form { padding: 1.75rem 1.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Debarni <span>Tech Hub</span></div>
+  <div class="nav-links">
+    <a href="#programmes">Programmes</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#register" class="nav-cta">Register Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🎓 Enrolment Now Open — Limited Spots Available</div>
+  <h1>Where Nigerian Kids<br>Become <span>Digital Creators</span></h1>
+  <p>Hands-on digital skills training for children and teenagers in Benin City. We teach coding, design, AI tools and computer skills in a fun, supportive environment.</p>
+  <div class="hero-badges">
+    <div class="hero-badge"><span>🏆</span> Certificate on Completion</div>
+    <div class="hero-badge"><span>👩‍💻</span> Online + Physical Classes</div>
+    <div class="hero-badge"><span>📍</span> Benin City, Edo State</div>
+    <div class="hero-badge"><span>✅</span> Payment Plans Available</div>
+  </div>
+  <div class="hero-cta-row">
+    <a href="#register" class="btn-primary">Register Your Child Today</a>
+    <a href="#curriculum" class="btn-secondary">View Curriculum</a>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="programmes-intro">
+  <div class="section-label">Two programmes — one mission</div>
+  <h2 class="section-title">The Right Programme for Every Age</h2>
+  <p class="section-sub">Whether your child is just starting out or ready for a challenge, we have a structured programme designed for their age group and learning pace.</p>
+</section>
+
+<!-- PROGRAMME CARDS -->
+<section class="programmes" id="programmes">
+  <div class="programmes-grid">
+
+    <!-- JUNIOR TECH STARS -->
+    <div class="prog-card card-junior">
+      <div class="prog-card-header">
+        <span class="prog-emoji">⭐</span>
+        <div class="prog-age-badge">Ages 6 – 10 years</div>
+        <h2>Junior Tech Stars</h2>
+        <p>Holiday Computer Programme — fun, interactive and designed to spark a love of technology in young minds.</p>
+      </div>
+      <div class="prog-card-body">
+        <div class="prog-meta">
+          <div class="prog-meta-item">📅 2 Month</div>
+          <div class="prog-meta-item">⏰ Mon–Fri</div>
+          <div class="prog-meta-item">🎓 Certificate</div>
+        </div>
+        <div class="prog-price">₦25,000 July 1st -2nd week Bonus ₦15,000</div>
+        <p class="prog-price-sub">Payment plans available on request</p>
+        <ul class="prog-features">
+          <li>Computer basics and safe internet browsing</li>
+          <li>Microsoft Word and PowerPoint for kids</li>
+          <li>Canva — designing fun graphics and posters</li>
+          <li>Scratch coding — build a real mobile game</li>
+          <li>Introduction to AI tools for kids</li>
+          <li>Graduation project, Certificate</li>
+        </ul>
+        <a href="#register" class="btn-enrol">Enrol My Child — Junior Tech Stars</a>
+      </div>
+    </div>
+
+    <!-- DIGITAL SKILLS ACCELERATOR -->
+    <div class="prog-card card-accelerator">
+      <div class="prog-card-header">
+        <span class="prog-emoji">🚀</span>
+        <div class="prog-age-badge">Ages 12 – 16 years</div>
+        <h2>Digital Skills Accelerator</h2>
+        <p>A comprehensive programme teaching real digital skills teenagers can use for school, career and earning online.</p>
+      </div>
+      <div class="prog-card-body">
+        <div class="prog-meta">
+          <div class="prog-meta-item">📅 2 Month</div>
+          <div class="prog-meta-item">⏰ July to August</div>
+          <div class="prog-meta-item">🎓 Certificate</div>
+        </div>
+        <div class="prog-price">₦35,000 July 1st -2nd week Bonus ₦30,000</div>
+        <p class="prog-price-sub">Payment plans available on request</p>
+        <ul class="prog-features">
+          <li>Microsoft Office and Google Workspace mastery</li>
+          <li>Graphic design with Canva and CorelDraw</li>
+          <li>Scratch coding and mobile game development</li>
+          <li>HTML and CSS — build your first website</li>
+          <li>AI tools — ChatGPT, image generation and more</li>
+          <li>Final capstone project and certificate</li>
+        </ul>
+        <a href="#register" class="btn-enrol">Enrol My Child — Accelerator</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum" id="curriculum">
+  <div class="curriculum-inner">
+    <div style="text-align:center; margin-bottom: 1rem;">
+      <div class="section-label">Week by week breakdown</div>
+      <h2 class="section-title">Full Programme Curriculum</h2>
+      <p class="section-sub">Exactly what your child will learn — week by week. No surprises.</p>
+    </div>
+
+    <div class="curriculum-tabs">
+      <button class="tab-btn active-junior" onclick="showTab('junior', this)">⭐ Junior Tech Stars (Ages 6–10)</button>
+      <button class="tab-btn inactive" onclick="showTab('accelerator', this)">🚀 Digital Skills Accelerator (Ages 12–16)</button>
+    </div>
+
+    <!-- JUNIOR CURRICULUM -->
+    <div class="curriculum-panel active" id="panel-junior">
+      <div class="weeks-grid">
+        <div class="week-card junior-card">
+          <div class="week-num">Week 1</div>
+          <div class="week-title">Meet the Computer</div>
+          <ul class="week-topics">
+            <li>What is a computer and how it works</li>
+            <li>Parts of a computer — keyboard, mouse, screen</li>
+            <li>Turning on, shutting down and basic navigation</li>
+            <li>Typing practice — letters, numbers, simple words</li>
+            <li>Fun drawing using Paint</li>
+            <li>Internet safety — what to share and not share</li>
+          </ul>
+        </div>
+        <div class="week-card junior-card">
+          <div class="week-num">Week 2</div>
+          <div class="week-title">Digital Creator</div>
+          <ul class="week-topics">
+            <li>Microsoft Word — typing my name and my story</li>
+            <li>Creating a simple greeting card in Word</li>
+            <li>Basic PowerPoint — my favourite things presentation</li>
+            <li>Simple internet searching safely</li>
+            <li>Introduction to email</li>
+            <li>Mini project — digital poster about yourself</li>
+          </ul>
+        </div>
+        <div class="week-card junior-card">
+          <div class="week-num">Week 3</div>
+          <div class="week-title">Coding and Game Building</div>
+          <ul class="week-topics">
+            <li>Introduction to Scratch — what is coding and why it matters</li>
+            <li>Building your first Scratch game from scratch</li>
+            <li>Adding characters and movement to your game</li>
+            <li>Creating backgrounds and sound effects</li>
+            <li>Adding scoring and levels to your game</li>
+            <li>Testing and playing each other's games</li>
+          </ul>
+        </div>
+        <div class="week-card junior-card">
+          <div class="week-num">Week 4</div>
+          <div class="week-title">Future Innovators</div>
+          <ul class="week-topics">
+            <li>What is AI and how does it help us</li>
+            <li>Using AI to write stories and create pictures</li>
+            <li>Advanced Scratch — improving and publishing your game</li>
+            <li>Digital citizenship — being safe and kind online</li>
+            <li>Graduation project — present your best work to parents</li>
+            <li>Awards day</li>
+          </ul>
+        </div>
+      </div>
+      <div class="curriculum-outcome junior-outcome">
+        <div class="outcome-icon">🌟</div>
+        <div class="outcome-text">
+          <h4>What your child walks away with</h4>
+          <p>Real digital confidence. Able to type, create documents, design simple graphics and build a real working game using Scratch. Parents see results they can verify at home immediately.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCELERATOR CURRICULUM -->
+    <div class="curriculum-panel" id="panel-accelerator">
+      <div class="weeks-grid">
+        <div class="week-card accelerator-card">
+          <div class="week-num">Week 1</div>
+          <div class="week-title">Computer and Office Essentials</div>
+          <ul class="week-topics">
+            <li>Microsoft Word — documents, CVs, school assignments</li>
+            <li>Microsoft Excel — tables, basic formulas, data entry</li>
+            <li>PowerPoint — creating impressive presentations</li>
+            <li>Google Workspace — Docs, Sheets, Drive, Gmail</li>
+            <li>PDF editing and file management</li>
+            <li>Keyboard shortcuts and productivity habits</li>
+          </ul>
+        </div>
+        <div class="week-card accelerator-card">
+          <div class="week-num">Week 2</div>
+          <div class="week-title">Internet and Digital Communication</div>
+          <ul class="week-topics">
+            <li>Professional email writing</li>
+            <li>Gmail setup and inbox management</li>
+            <li>Video calling — Zoom and Google Meet</li>
+            <li>Cloud storage and file sharing</li>
+            <li>Online research and spotting fake information</li>
+            <li>Digital calendar and time management</li>
+          </ul>
+        </div>
+        <div class="week-card accelerator-card">
+          <div class="week-num">Week 3</div>
+          <div class="week-title">Graphic Design and Visual Content</div>
+          <ul class="week-topics">
+            <li>Design principles — colour, fonts, layout</li>
+            <li>Canva for school and business graphics</li>
+            <li>Social media graphics and flyers</li>
+            <li>Introduction to CorelDraw basics</li>
+            <li>Creating a simple logo</li>
+            <li>Building a beginner design portfolio</li>
+          </ul>
+        </div>
+        <div class="week-card accelerator-card">
+          <div class="week-num">Week 4</div>
+          <div class="week-title">Coding and Game Development</div>
+          <ul class="week-topics">
+            <li>Introduction to Scratch — drag and drop coding</li>
+            <li>Building your first Scratch mobile game</li>
+            <li>Adding characters, levels and scoring to your game</li>
+            <li>Introduction to HTML — building your first website page</li>
+            <li>Introduction to CSS — making pages look good</li>
+            <li>Using AI to help you learn coding faster</li>
+          </ul>
+        </div>
+        <div class="week-card accelerator-card">
+          <div class="week-num">Week 5</div>
+          <div class="week-title">AI Tools and Final Project</div>
+          <ul class="week-topics">
+            <li>What is AI and how young people can use it</li>
+            <li>ChatGPT for schoolwork, research and creativity</li>
+            <li>AI image and video creation tools</li>
+            <li>Prompt engineering basics — how to talk to AI</li>
+            <li>Final capstone project — build and present your best work</li>
+            <li>Certificate of Completion awarded</li>
+          </ul>
+        </div>
+      </div>
+      <div class="curriculum-outcome accelerator-outcome">
+        <div class="outcome-icon">🚀</div>
+        <div class="outcome-text">
+          <h4>What your teenager walks away with</h4>
+          <p>Real digital skills for school and future careers. Students can design graphics, use AI tools, build a Scratch mobile game and write basic HTML and CSS code by the time they graduate.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+  <div class="section-label">Why parents choose us</div>
+  <h2 class="section-title">Built Different. Built for Nigerian Kids.</h2>
+  <p class="section-sub">We are not just teaching computer appreciation. We are building future-ready digital creators.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🎮</div>
+      <h4>Learning Through Building</h4>
+      <p>Kids build real games and projects — not just watch demonstrations.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🤖</div>
+      <h4>AI Skills Included</h4>
+      <p>We teach AI tools alongside traditional skills so your child graduates future-ready.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">👩‍🏫</div>
+      <h4>Small Class Sizes</h4>
+      <p>Maximum personal attention for every child. Nobody gets left behind.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏆</div>
+      <h4>Real Certificate</h4>
+      <p>Every graduate receives an official Certificate of Completion from Debarni Tech Hub.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💻</div>
+      <h4>Online and Physical</h4>
+      <p>Attend in person in Benin City or join live online from anywhere in Nigeria.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💳</div>
+      <h4>Payment Plans</h4>
+      <p>We make quality digital education accessible. Payment plans available on request.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="register" id="register">
+  <div class="register-inner">
+    <div class="section-label">Secure your child's spot</div>
+    <h2 class="section-title">Register Now</h2>
+    <p class="section-sub">Spots are limited. Fill in the form below and we will contact you within 24 hours to confirm your child's enrolment.</p>
+
+    <div class="register-form">
+      <div class="form-title">Child Registration Form</div>
+      <p class="form-sub">All fields are required. We will reach out via WhatsApp or phone to confirm.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Parent / Guardian Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number (WhatsApp)</label>
+          <input type="tel" placeholder="08012345678">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Child's Full Name</label>
+          <input type="text" placeholder="Child's name">
+        </div>
+        <div class="form-group">
+          <label>Child's Age</label>
+          <input type="number" placeholder="Age" min="6" max="16">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Select Programme</label>
+        <div class="form-programme-select">
+          <label class="programme-option">
+            <input type="radio" name="programme" value="junior">
+            <span class="opt-emoji">⭐</span>
+            <div class="opt-name">Junior Tech Stars</div>
+            <div class="opt-age">Ages 6–10 </div>
+          </label>
+          <label class="programme-option">
+            <input type="radio" name="programme" value="accelerator">
+            <span class="opt-emoji">🚀</span>
+            <div class="opt-name">Digital Skills Accelerator</div>
+            <div class="opt-age">Ages 12–16 </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred Learning Mode</label>
+        <select>
+          <option value="">Select one</option>
+          <option>Physical — Benin City</option>
+          <option>Online — Live Virtual Classes</option>
+          <option>Either works for us</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Any questions or special needs? (Optional)</label>
+        <textarea placeholder="Any questions, allergies, special learning needs or anything we should know..."></textarea>
+      </div>
+
+      <button class="btn-submit" onclick="handleSubmit()">Submit Registration →</button>
+
+      <div class="whatsapp-alt">
+        <p>Prefer to register via WhatsApp? We are always available.</p>
+        <a href="https://wa.me/2349067064555" target="_blank">
+          💬 WhatsApp Us to Register
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Debarni <span>Tech and Design Hub</span></div>
+  <p style="margin-bottom:0.5rem;">📍 Benin City, Edo State, Nigeria &nbsp;|&nbsp; 📞 <a href="tel:+2349067064555">+234 906 706 4555</a></p>
+  <p><a href="mailto:debarnitechhub@gmail.com">debarnitechhub@gmail.com</a> &nbsp;|&nbsp; <a href="https://wa.me/2349067064555">WhatsApp</a></p>
+  <p style="margin-top:1rem; color:rgba(255,255,255,0.25); font-size:0.75rem;">© 2026 Debarni Tech and Design Hub. All rights reserved.</p>
+</footer>
+
+<script>
+  function showTab(tab, btn) {
+    document.querySelectorAll('.curriculum-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.className = 'tab-btn inactive';
+    });
+    document.getElementById('panel-' + tab).classList.add('active');
+    btn.className = 'tab-btn active-' + tab;
+  }
+
+  document.querySelectorAll('.programme-option').forEach(opt => {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.programme-option').forEach(o => {
+        o.style.borderColor = '#E5E5E5';
+        o.style.background = 'white';
+      });
+      this.style.borderColor = '#E87E22';
+      this.style.background = 'rgba(232,126,34,0.05)';
+    });
+  });
+
+  function handleSubmit() {
+    const phone = document.querySelector('input[type="tel"]').value;
+    const childName = document.querySelectorAll('input[type="text"]')[1].value;
+    const programme = document.querySelector('input[name="programme"]:checked');
+    if (!phone || !childName || !programme) {
+      alert('Please fill in all required fields and select a programme.');
+      return;
+    }
+    const msg = `Hello Debarni Tech Hub! I would like to register my child for the ${programme.value === 'junior' ? 'Junior Tech Stars' : 'Digital Skills Accelerator'} programme. Child's name: ${childName}. Please contact me to confirm enrolment.`;
+    window.open(`https://wa.me/2349067064555?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
